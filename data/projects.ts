@@ -80,7 +80,6 @@ export const projects: Project[] = [
       "An interactive dashboard maps predictions across multiple forecast horizons and supports model evaluation.",
     technologies: ["Python", "PyTorch", "Graph WaveNet", "NumPy", "Streamlit"],
     repositoryLinks: repo("SurgeMap"),
-    liveUrl: "https://surgemap-main.streamlit.app/",
     image: "/images/projects/surgemap.webp",
     imageAlt:
       "SurgeMap demand forecast map with highlighted New York taxi zones",
