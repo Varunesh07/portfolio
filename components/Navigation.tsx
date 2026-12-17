@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import ThemeSwitch from "./ThemeSwitch";
 import { usePathname } from "next/navigation";
 import { name } from "../data/profile";
 
@@ -155,6 +156,7 @@ export function Navigation() {
               </span>
             </Link>
           </div>
+          <ThemeSwitch />
           <div className="Links">
             <Links />
           </div>

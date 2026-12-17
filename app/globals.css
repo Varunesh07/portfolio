@@ -533,7 +533,7 @@ ul {
   padding: 0px 50px;
   width: 100%;
   height: var(--nav-height);
-  background-color: rgba(10, 25, 47, 0.85);
+  background-color: color-mix(in srgb, var(--navy) 85%, transparent);
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
@@ -2171,4 +2171,149 @@ main.resume-preview {
     width: 16px;
     height: 16px;
   }
+}
+
+:root[data-theme="light"] {
+  --navy: #f5f3ee;
+  --light-navy: #eae7e0;
+  --lightest-navy: #d4d1ca;
+  --navy-shadow: rgba(32, 45, 56, 0.08);
+  --dark-slate: #68737d;
+  --slate: #59636d;
+  --light-slate: #465562;
+  --lightest-slate: #202d38;
+  --white: var(--lightest-slate);
+  --panel: #fdfcf9;
+  --accent: #087f72;
+  /* Small teal text needs more contrast on the warm surfaces. */
+  --green: #066f64;
+  --accent-hover: #065f56;
+  --green-tint: rgba(8, 127, 114, 0.08);
+  --edge: 0 0 0 1px var(--lightest-navy);
+  --paper-shadow: 0 8px 24px -8px var(--navy-shadow);
+
+  .HeroSection .tagline {
+    color: var(--light-slate);
+  }
+  .Header:not(:has(.open)) {
+    background-color: rgba(245, 243, 238, 0.94);
+  }
+  .Header.compact {
+    box-shadow: 0 4px 16px var(--navy-shadow);
+  }
+  .Nav .logo a,
+  .Card .folder,
+  .Pic .wrapper:after {
+    --green: var(--accent);
+  }
+  .track {
+    background: var(--green-tint);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .theme-switch .knob {
+    background: var(--green);
+  }
+  .theme-switch:hover .knob {
+    background: var(--accent-hover);
+  }
+  a:is(:hover, :focus-visible) {
+    --green: var(--accent-hover);
+  }
+  .Sidebar {
+    border-left: 1px solid var(--lightest-navy);
+  }
+  .rail,
+  .Text .skills-list {
+    color: var(--light-slate);
+  }
+  .Card .project-inner {
+    box-shadow: var(--edge), var(--paper-shadow);
+  }
+  .Card:is(:hover, :focus-within) .project-inner {
+    box-shadow:
+      var(--edge),
+      0 14px 26px -6px var(--navy-shadow);
+  }
+  .Card .project-tech-list {
+    color: var(--slate);
+  }
+  .Project .project-tech-list {
+    color: var(--light-slate);
+  }
+  .TableContainer tbody tr {
+    box-shadow: inset 0 1px var(--lightest-navy);
+  }
+  .TableContainer tbody tr:is(:hover, :focus-within) {
+    background: var(--green-tint);
+  }
+  @media (min-width: 769px) {
+    .Project .project-image {
+      border-radius: var(--border-radius);
+      box-shadow: var(--edge), var(--paper-shadow);
+    }
+    .Project .project-description {
+      background: var(--panel);
+      box-shadow:
+        var(--edge),
+        0 10px 26px var(--navy-shadow);
+    }
+  }
+  @media (max-width: 768px) {
+    .Project {
+      background: var(--panel);
+      border-radius: var(--border-radius);
+      box-shadow: var(--edge), var(--paper-shadow);
+    }
+    .Project .project-image {
+      opacity: 0.08;
+      box-shadow: none;
+    }
+  }
+}
+.theme-switch {
+  margin-left: auto;
+  margin-right: 18px;
+  background: transparent;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.track {
+  display: block;
+  width: 48px;
+  height: 26px;
+  border-radius: 20px;
+  padding: 3px;
+  background: var(--lightest-navy);
+}
+.knob {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--lightest-slate);
+  color: var(--navy);
+  transition: transform 0.22s var(--easing);
+}
+.theme-switch[aria-checked="true"] .knob {
+  transform: translateX(22px);
+}
+.theme-switch svg {
+  width: 14px;
+  height: 14px;
+}
+.theme-switch:hover .knob {
+  background: var(--green);
+}
+html.wiping *,
+html.wiping *::before,
+html.wiping *::after {
+  transition: none !important;
+}
+html.wiping::view-transition-old(root),
+html.wiping::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

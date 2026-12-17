@@ -46,7 +46,18 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable + " " + mono.variable}>
+    <html
+      lang="en"
+      className={sans.variable + " " + mono.variable}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.dataset.theme="light"}catch{}`,
+          }}
+        />
+      </head>
       <body>
         <a className="skip-to-content" href="#content">
           Skip to content
