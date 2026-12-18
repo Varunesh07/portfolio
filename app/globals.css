@@ -2179,18 +2179,28 @@ html.wiping::view-transition-new(root) {
   display: none;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .Header::before,
   .cursor-light {
     display: block;
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0;
+    opacity: calc(var(--spotlight-visible, 0) * var(--spotlight-weight, 1));
     transition: opacity 0.2s ease;
     background: radial-gradient(
       circle var(--radius) at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
       var(--illumination),
       transparent 80%
     );
+  }
+  /* Replace only the portion of the light blocked by the translucent header. */
+  .Header::before {
+    content: "";
+    position: absolute;
+    --spotlight-weight: 0.85;
+  }
+  :root[data-theme="light"] .Header::before {
+    --spotlight-weight: 0.94;
   }
 }
