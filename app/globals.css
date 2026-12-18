@@ -2129,33 +2129,50 @@ html.wiping::view-transition-new(root) {
   --illumination: rgba(8, 127, 114, 0.055);
   --radius: 500px;
 }
+
 .liquid-contact {
   position: relative;
   display: inline-grid;
-  margin-top: 50px;
-  width: 150px;
-  height: 46px;
-  font: var(--fz-sm) var(--font-mono);
+  margin-top: 64px;
+  width: 184px;
+  height: 64px;
+  font: 700 20px/1 var(--font-sans);
+  letter-spacing: -0.02em;
   vertical-align: middle;
+  border-radius: 32px;
+  canvas {
+    position: absolute;
+    pointer-events: none;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(620px, 100vw - 32px);
+    height: 460px;
+    visibility: hidden;
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
   span {
     display: grid;
     place-items: center;
     position: relative;
+    border-radius: inherit;
     color: var(--navy);
     background: var(--ink);
-    border-radius: 24px;
+    box-shadow:
+      inset 0 2px 1px #ffffff38,
+      inset 0 -3px 4px #0002,
+      0 10px 16px -10px var(--navy-shadow);
   }
-  svg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: visible;
+  &[data-painted] canvas {
+    visibility: visible;
   }
-  path {
-    fill: var(--ink);
+  &[data-painted] span {
+    background: transparent;
+    box-shadow: none;
   }
-  path + path {
-    fill: var(--strand);
+  &:active span {
+    transform: scale(0.97);
   }
 }
 .cursor-light {
