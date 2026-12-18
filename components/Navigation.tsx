@@ -19,40 +19,23 @@ function Mark() {
     </svg>
   );
 }
-function Links({
-  mobile = false,
-  close,
-}: {
-  mobile?: boolean;
-  close?: () => void;
-}) {
+function Links({ close }: { close?: () => void }) {
   const home = usePathname() === "/";
   return (
-    <>
-      <ol>
-        {["About", "Work", "Contact"].map((label) => (
-          <li key={label}>
-            <Link
-              target={home ? undefined : "_blank"}
-              rel="noopener"
-              onClick={close}
-              href={"/#" + label.toLowerCase()}
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ol>
-      <a
-        className={mobile ? "resume-link" : "resume-button"}
-        onClick={close}
-        href="/resume"
-        target="_blank"
-        rel="noopener"
-      >
-        Resume
-      </a>
-    </>
+    <ol>
+      {["About", "Work", "Contact"].map((label) => (
+        <li key={label}>
+          <Link
+            target={home ? undefined : "_blank"}
+            rel="noopener"
+            onClick={close}
+            href={"/#" + label.toLowerCase()}
+          >
+            {label}
+          </Link>
+        </li>
+      ))}
+    </ol>
   );
 }
 export function Navigation() {
@@ -171,7 +154,7 @@ export function Navigation() {
               if (e.key === "Escape") close();
               if (e.key === "Tab") {
                 const last = menu.current?.querySelector(
-                  ".resume-link",
+                  "li:last-child a",
                 ) as HTMLElement;
                 if (e.shiftKey && document.activeElement === toggle.current) {
                   e.preventDefault();
@@ -199,7 +182,7 @@ export function Navigation() {
             {open && <div className="shade" onClick={close} />}
             <aside id="drawer" className="Sidebar" aria-hidden={!open}>
               <nav aria-label="Mobile">
-                <Links mobile close={close} />
+                <Links close={close} />
               </nav>
             </aside>
           </div>

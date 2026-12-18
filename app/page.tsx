@@ -1,4 +1,6 @@
-﻿import Image from "next/image";
+﻿import HeroActions from "../components/HeroActions";
+import VenomButton from "../components/VenomButton";
+import Image from "next/image";
 import { name, email } from "../data/profile";
 import { recent } from "../data/skills";
 import Projects from "../components/Projects";
@@ -22,11 +24,7 @@ export default function Home() {
             applied AI. I build reliable software for practical problems.
           </p>
         </div>
-        <div>
-          <a className="email-link" href="#work">
-            Check out my work!
-          </a>
-        </div>
+        <HeroActions />
       </section>
       <section id="about" className="AboutSection" data-reveal="">
         <h2 className="numbered-heading">About Me</h2>
@@ -79,9 +77,7 @@ export default function Home() {
           opportunity, a project, or simply get in touch, feel free to reach
           out.
         </p>
-        <a className="email-link" href={"mailto:" + email}>
-          Say Hello
-        </a>
+        <VenomButton href={"mailto:" + email}>Say Hello</VenomButton>
       </section>
     </main>
   );
