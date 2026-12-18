@@ -1,10 +1,11 @@
 import "./globals.css";
-import { Source_Sans_3, Fira_Mono } from "next/font/google";
+import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import { name, role, site, github, linkedin } from "../data/profile";
 import { Navigation } from "../components/Navigation";
 import CursorSpotlight from "../components/CursorSpotlight";
-const sans = Source_Sans_3({ subsets: ["latin"], variable: "--sans" });
-const mono = Fira_Mono({
+const sans = Inter({ subsets: ["latin"], variable: "--sans" });
+const headline = Fraunces({ subsets: ["latin"], variable: "--headline" });
+const mono = JetBrains_Mono({
   weight: "400",
   subsets: ["latin"],
   variable: "--mono",
@@ -22,7 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={sans.variable + " " + mono.variable}
+      className={sans.variable + " " + mono.variable + " " + headline.variable}
       suppressHydrationWarning
     >
       <head>

@@ -188,6 +188,10 @@ section {
   }
 }
 
+h1, h2, h3, .big-heading {
+  font-family: var(--headline), Georgia, serif;
+}
+
 h1,
 h2,
 h3,
@@ -202,7 +206,7 @@ h6 {
 
 .big-heading {
   margin: 0;
-  font-size: clamp(40px, 8vw, 80px);
+  font-size: clamp(40px, 6.25vw, 80px);
 }
 
 .numbered-heading {
@@ -817,10 +821,11 @@ ul {
   .tagline {
     margin-top: 5px;
     color: var(--slate);
-    line-height: 0.9;
+    line-height: 1.06;
   }
 
   p:not(.tagline) {
+    line-height: 1.5;
     margin: 20px 0 0;
     max-width: 540px;
   }
@@ -2145,8 +2150,8 @@ html.wiping::view-transition-new(root) {
 :root[data-theme="light"] {
   --ink: #202d38;
   --strand: var(--accent);
-  --illumination: rgba(8, 127, 114, 0.08);
-  --radius: 500px;
+  --illumination: rgba(8, 127, 114, 0.14), rgba(8, 127, 114, 0.05) 40%;
+  --radius: clamp(400px, 42vw, 560px);
 }
 
 .liquid-contact {

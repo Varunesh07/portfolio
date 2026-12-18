@@ -3,14 +3,14 @@ import { Download } from "lucide-react";
 import { name, site } from "../../data/profile";
 import preview from "../../public/images/resume.png";
 export const metadata = {
-  title: "Résumé | " + name,
+  title: "Resume | " + name,
   alternates: site ? { canonical: "/resume" } : undefined,
 };
 export default function Resume() {
   return (
     <main id="content" className="resume-preview">
       <div className="resume-toolbar">
-        <h1>Résumé</h1>
+        <h1>Resume</h1>
         <a href="/resume.pdf?download=1" download="Varunesh-S-Resume.pdf">
           <Download aria-hidden size={16} />
           Download PDF
@@ -18,7 +18,7 @@ export default function Resume() {
       </div>
       <Image
         src={preview}
-        alt={name + "’s résumé. Use the PDF link for selectable text."}
+        alt={name + "’s resume. Use the PDF link for selectable text."}
         unoptimized
         loading="eager"
       />
