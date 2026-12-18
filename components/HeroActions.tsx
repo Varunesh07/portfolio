@@ -27,10 +27,10 @@ export default function HeroActions() {
       </div>
       <a
         className="hero-resume"
-        href="/resume.pdf"
+        href="/resume"
         target="_blank"
         rel="noopener"
-        aria-label="Résumé (PDF, opens in a new tab)"
+        aria-label="Résumé preview (opens in a new tab)"
       >
         <FiFileText aria-hidden />
         Résumé
