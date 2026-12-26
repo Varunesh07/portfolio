@@ -100,7 +100,7 @@ export default function Projects() {
                     <Sources p={p} />
                   </div>
                 </div>
-                <div className="project-image" data-preserve={p.preserveScreenshot}>
+                <div className="project-image">
                   {p.image && (
                     <a target="_blank" rel="noopener noreferrer" href={url(p)}>
                       <Image
