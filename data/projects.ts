@@ -10,7 +10,9 @@ export interface Project {
   technologies: string[];
   repositoryLinks: Record<string, string>;
   liveUrl?: string;
+  windowsExe?: string;
   androidApk?: string;
+  archiveOnly?: boolean;
   image?: string;
   imageSize?: [number, number];
   imageAlt?: string;
@@ -85,11 +87,32 @@ export const projects: Project[] = [
       "SurgeMap demand forecast map with highlighted New York taxi zones",
   },
   {
+    title: "Pootu",
+    id: "pootu",
+    displayOrder: 4,
+    year: 2026,
+    dateRange: "December 2026",
+    description:
+      "Cross-platform vault for managing .env files, API keys, database credentials and passwords. Features encrypted local storage, native Android fingerprint authentication and encrypted backup compatibility between Windows and Android.",
+    technologies: [
+      "React",
+      "JavaScript",
+      "Electron",
+      "Capacitor",
+      "Argon2id",
+      "Android Keystore",
+    ],
+    repositoryLinks: repo("Pootu"),
+    windowsExe:
+      github + "/Pootu/releases/download/v2.0.0/Pootu-1.0.0-Portable.exe",
+    androidApk: github + "/Pootu/releases/download/v2.0.0/Pootu-2.0.0.apk",
+  },
+  {
     title: "VaravuSelavu",
     androidApk:
       github + "/VaravuSelavu/releases/download/v1.0.0/Varavuselavu-v1.0.0.apk",
     id: "finance",
-    displayOrder: 4,
+    displayOrder: 5,
     year: 2026,
     description:
       "Tracks income and expenses locally with SQLite, spending charts, backups and a conversational assistant that calls financial analysis tools.",
@@ -106,7 +129,7 @@ export const projects: Project[] = [
   {
     title: "GridSense",
     id: "grid",
-    displayOrder: 5,
+    displayOrder: 6,
     year: 2026,
     collaborative: true,
     description:
@@ -117,7 +140,7 @@ export const projects: Project[] = [
   {
     title: "LeaveFlow",
     id: "leave",
-    displayOrder: 6,
+    displayOrder: 7,
     year: 2026,
     description:
       "Leave management backend with manager and HR approvals, balance tracking, decision history and emergency document uploads.",
@@ -134,7 +157,7 @@ export const projects: Project[] = [
   {
     title: "ESP32 Distance & Direction Estimation",
     id: "esp",
-    displayOrder: 7,
+    displayOrder: 8,
     year: 2025,
     collaborative: true,
     description:
@@ -154,7 +177,7 @@ export const projects: Project[] = [
   {
     title: "Choose Better",
     id: "choose",
-    displayOrder: 8,
+    displayOrder: 9,
     year: 2025,
     collaborative: true,
     description:
@@ -164,8 +187,9 @@ export const projects: Project[] = [
   },
   {
     title: "All Star Team",
+    archiveOnly: true,
     id: "ipl",
-    displayOrder: 9,
+    displayOrder: 10,
     year: 2025,
     description:
       "Migrated an IPL statistics dashboard from vanilla JavaScript to React. An Express and MySQL API supplies match logs, leaderboards, player records and All-Star XI selections.",

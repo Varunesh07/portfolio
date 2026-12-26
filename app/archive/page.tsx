@@ -1,6 +1,6 @@
 ﻿import { name, site } from "../../data/profile";
 import { projects } from "../../data/projects";
-import { AndroidDownload, Sources } from "../../components/Projects";
+import { ProjectDownloads, Sources } from "../../components/Projects";
 export const metadata = {
   title: "Archive | " + name,
   alternates: site ? { canonical: "/archive" } : undefined,
@@ -28,7 +28,7 @@ export default function Archive() {
                 <td className="overline year">{p.year}</td>
                 <td className="title">
                   {p.title}
-                  <AndroidDownload p={p} />
+                  <ProjectDownloads p={p} />
                 </td>
                 <td className="tech hide-on-mobile">
                   {p.technologies.map((t, j) => (

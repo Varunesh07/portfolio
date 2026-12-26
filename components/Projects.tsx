@@ -3,19 +3,25 @@ import Image from "next/image";
 import { FiGithub } from "react-icons/fi";
 import { Download, ExternalLink, Folder } from "lucide-react";
 import { projects, type Project } from "../data/projects";
-export function AndroidDownload({ p }: { p: Project }) {
-  if (!p.androidApk) return null;
-  return (
-    <a
-      className="android-download"
-      target="_blank"
-      rel="noopener noreferrer"
-      href={p.androidApk}
-      aria-label={`Download ${p.title} for Android (APK)`}
-    >
-      <Download aria-hidden />
-      Download for Android (APK)
-    </a>
+export function ProjectDownloads({ p }: { p: Project }) {
+  const downloads = [
+    { href: p.windowsExe, platform: "Windows (EXE)" },
+    { href: p.androidApk, platform: "Android (APK)" },
+  ];
+  return downloads.map(({ href, platform }) =>
+    href ? (
+      <a
+        key={platform}
+        className="project-download"
+        target="_blank"
+        rel="noopener noreferrer"
+        href={href}
+        aria-label={`Download ${p.title} for ${platform}`}
+      >
+        <Download aria-hidden />
+        Download for {platform}
+      </a>
+    ) : null,
   );
 }
 export function Sources({ p }: { p: Project }) {
@@ -125,7 +131,7 @@ export default function Projects() {
         </Link>
         <ul className="projects-grid">
           {projects
-            .filter((p) => !p.featured)
+            .filter((p) => !p.featured && !p.archiveOnly)
             .map((p, i) => (
               <li className="Card" key={p.id} data-reveal={100 * i}>
                 <div className="project-inner">
@@ -143,7 +149,7 @@ export default function Projects() {
                         {p.description}
                       </p>
                     </div>
-                    <AndroidDownload p={p} />
+                    <ProjectDownloads p={p} />
                   </div>
                   <Stack p={p} />
                 </div>
