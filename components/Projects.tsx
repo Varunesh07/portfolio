@@ -100,12 +100,13 @@ export default function Projects() {
                     <Sources p={p} />
                   </div>
                 </div>
-                <div className="project-image">
+                <div className="project-image" data-preserve={p.preserveScreenshot}>
                   {p.image && (
                     <a target="_blank" rel="noopener noreferrer" href={url(p)}>
                       <Image
                         className="img"
                         src={p.image}
+                        unoptimized={p.preserveScreenshot}
                         width={p.imageSize?.[0] ?? 800}
                         height={p.imageSize?.[1] ?? 450}
                         sizes="(max-width:768px) 100vw, 580px"

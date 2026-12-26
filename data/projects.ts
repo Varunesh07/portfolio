@@ -16,6 +16,7 @@ export interface Project {
   image?: string;
   imageSize?: [number, number];
   imageAlt?: string;
+  preserveScreenshot?: boolean;
   featured?: boolean;
   collaborative?: boolean;
   contribution?: string;
@@ -23,6 +24,26 @@ export interface Project {
 }
 const repo = (slug: string) => ({ GitHub: github + "/" + slug });
 export const projects: Project[] = [
+  {
+    title: "ForensIQ India",
+    id: "forensiq",
+    displayOrder: 0,
+    featured: true,
+    year: 2026,
+    dateRange: "December 2026",
+    subtitle: "Explainable Financial Anomaly Screening",
+    description:
+      "Ranks unusual financial patterns across 335 listed Indian companies using statistical screening of 26 features derived from over 1.2 million financial values.",
+    detail:
+      "Analysts can trace findings to source data and use Isolation Forest and Ridge regression for additional context.",
+    technologies: ["Python", "scikit-learn", "FastAPI", "SQLite", "React"],
+    repositoryLinks: repo("ForensIQ"),
+    image: "/images/projects/forensiq.webp",
+    imageSize: [1024, 640],
+    preserveScreenshot: true,
+    imageAlt:
+      "ForensIQ India statistical analysis with Isolation Forest diagnostics and a comparison of actual and estimated operating cash yield",
+  },
   {
     title: "KidSure",
     id: "kidsure",

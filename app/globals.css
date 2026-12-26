@@ -2019,6 +2019,22 @@ main.resume-preview {
     }
   }
 }
+@media (max-width: 768px) {
+  .ProjectsGrid .Project .project-image[data-preserve] {
+    grid-row: 2;
+    height: auto;
+    opacity: 1;
+
+    a {
+      position: static;
+      display: block;
+      height: auto;
+    }
+    a .img {
+      height: auto;
+    }
+  }
+}
 .theme-switch {
   margin-left: auto;
   margin-right: 18px;
