@@ -468,13 +468,6 @@ ul {
   color: var(--green);
 }
 
-.overline {
-  color: var(--green);
-  font-family: var(--font-mono);
-  font-size: var(--fz-md);
-  font-weight: 400;
-}
-
 .subtitle {
   color: var(--green);
   margin: 0 0 20px 0;
@@ -1276,14 +1269,6 @@ ul {
     font-size: clamp(24px, 5vw, var(--fz-heading));
   }
 
-  .archive-link {
-    font-family: var(--font-mono);
-    font-size: var(--fz-sm);
-    &:after {
-      bottom: 0.1em;
-    }
-  }
-
   .projects-grid {
     list-style: none;
     padding: 0;
@@ -1300,7 +1285,15 @@ ul {
     }
   }
 
-  .more-button {
+  .archive-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+    svg {
+      width: 16px;
+      height: 16px;
+    }
     color: var(--green);
     background-color: transparent;
     border: 1px solid var(--green);
@@ -1318,11 +1311,6 @@ ul {
       box-shadow: 4px 4px 0 0 var(--green);
       transform: translate(-5px, -5px);
     }
-    &:after {
-      display: none !important;
-    }
-
-    margin: 80px auto 0;
   }
 }
 
@@ -1589,6 +1577,10 @@ ul {
 
     td {
       &.year {
+        color: var(--green);
+        font-family: var(--font-mono);
+        font-size: var(--fz-md);
+        font-weight: 400;
         padding-right: 20px;
 
         @media (max-width: 768px) {

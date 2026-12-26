@@ -120,15 +120,6 @@ export default function Projects() {
       </section>
       <section className="ProjectsSection">
         <h2 data-reveal="">Other Noteworthy Projects</h2>
-        <Link
-          className="inline-link archive-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          href="/archive"
-          data-reveal=""
-        >
-          view the archive
-        </Link>
         <ul className="projects-grid">
           {projects
             .filter((p) => !p.featured && !p.archiveOnly)
@@ -156,6 +147,15 @@ export default function Projects() {
               </li>
             ))}
         </ul>
+        <Link
+          className="archive-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="/archive"
+        >
+          View Archive
+          <ExternalLink size={16} aria-hidden />
+        </Link>
       </section>
     </>
   );

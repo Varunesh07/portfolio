@@ -25,7 +25,7 @@ export default function Archive() {
           <tbody>
             {projects.map((p, i) => (
               <tr key={p.id} data-reveal={10 * i}>
-                <td className="overline year">{p.year}</td>
+                <td className="year">{p.year}</td>
                 <td className="title">
                   {p.title}
                   <ProjectDownloads p={p} />
