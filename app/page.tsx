@@ -7,7 +7,7 @@ import Projects from "../components/Projects";
 export default function Home() {
   return (
     <main id="content" className="fillHeight">
-      <section className="HeroSection">
+      <section className="HeroSection" id="top">
         <div>
           <span className="intro">Hi, my name is</span>
         </div>
@@ -79,6 +79,9 @@ export default function Home() {
         </p>
         <VenomButton href={"mailto:" + email}>Say Hello</VenomButton>
       </section>
+      <footer className="site-footer">
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </main>
   );
 }

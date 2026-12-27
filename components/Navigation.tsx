@@ -19,26 +19,30 @@ function Mark() {
     </svg>
   );
 }
-function Links({ close }: { close?: () => void }) {
+function Links({ active, close }: { active: string; close?: () => void }) {
   const home = usePathname() === "/";
   return (
     <ol>
-      {["About", "Work", "Contact"].map((label) => (
+      {["About", "Work", "Products", "Contact"].map((label) => (
         <li key={label}>
-          <Link
+          <a
+            aria-current={
+              active === label.toLowerCase() ? "location" : undefined
+            }
             target={home ? undefined : "_blank"}
             rel="noopener"
             onClick={close}
             href={"/#" + label.toLowerCase()}
           >
             {label}
-          </Link>
+          </a>
         </li>
       ))}
     </ol>
   );
 }
 export function Navigation() {
+  const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null),
     toggle = useRef<HTMLButtonElement>(null),
@@ -52,14 +56,23 @@ export function Navigation() {
     window.addEventListener("touchstart", cancel, { once: true });
     window.addEventListener("wheel", cancel, { once: true });
     let last = window.scrollY;
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
     function scroll() {
       const y = Math.max(0, window.scrollY);
+      const marker = Math.min(innerHeight * 0.35, 280);
+      const current = sections.findLast(
+        (section) => section.getBoundingClientRect().top <= marker,
+      );
+      const bottom =
+        y + innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(bottom && sections.length ? "contact" : current?.id || "");
       header.current?.classList.toggle("compact", y > 0);
       if (y !== last) header.current?.classList.toggle("away", y > last);
       last = y;
     }
     scroll();
     window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("resize", scroll);
     const observer = new IntersectionObserver(
       (entries) => {
         for (const e of entries)
@@ -91,6 +104,7 @@ export function Navigation() {
       .forEach((el) => observer.observe(el));
     return () => {
       window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", scroll);
       observer.disconnect();
       window.removeEventListener("keydown", cancel);
       window.removeEventListener("pointerdown", cancel);
@@ -141,7 +155,7 @@ export function Navigation() {
           </div>
           <ThemeSwitch />
           <div className="Links">
-            <Links />
+            <Links active={active} />
           </div>
           <div
             className={"Menu" + (open ? " open" : "")}
@@ -182,7 +196,7 @@ export function Navigation() {
             {open && <div className="shade" onClick={close} />}
             <aside id="drawer" className="Sidebar" aria-hidden={!open}>
               <nav aria-label="Mobile">
-                <Links close={close} />
+                <Links active={active} close={close} />
               </nav>
             </aside>
           </div>

@@ -3,8 +3,10 @@ import Image from "next/image";
 import { FiGithub } from "react-icons/fi";
 import { Download, ExternalLink, Folder } from "lucide-react";
 import { projects, type Project } from "../data/projects";
+import Products from "./Products";
 export function ProjectDownloads({ p }: { p: Project }) {
   const downloads = [
+    { href: !p.windowsExe && !p.androidApk ? p.product?.release : undefined, platform: "Windows & Android" },
     { href: p.windowsExe, platform: "Windows (EXE)" },
     { href: p.androidApk, platform: "Android (APK)" },
   ];
@@ -80,7 +82,7 @@ export default function Projects() {
     <>
       <section id="work">
         <h2 className="numbered-heading" data-reveal="">
-          Some Things I’ve Built
+          Featured Work
         </h2>
         <ul className="ProjectsGrid">
           {projects
@@ -119,11 +121,12 @@ export default function Projects() {
             ))}
         </ul>
       </section>
-      <section className="ProjectsSection">
+      <Products />
+      <section className="ProjectsSection" id="noteworthy">
         <h2 data-reveal="">Other Noteworthy Projects</h2>
         <ul className="projects-grid">
           {projects
-            .filter((p) => !p.featured && !p.archiveOnly)
+            .filter((p) => !p.featured && !p.product && !p.archiveOnly)
             .map((p, i) => (
               <li className="Card" key={p.id} data-reveal={100 * i}>
                 <div className="project-inner">
@@ -141,7 +144,6 @@ export default function Projects() {
                         {p.description}
                       </p>
                     </div>
-                    <ProjectDownloads p={p} />
                   </div>
                   <Stack p={p} />
                 </div>

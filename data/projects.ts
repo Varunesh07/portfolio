@@ -10,6 +10,11 @@ export interface Project {
   technologies: string[];
   repositoryLinks: Record<string, string>;
   liveUrl?: string;
+  product?: {
+    category: string;
+    frames?: boolean;
+    release?: string;
+  };
   windowsExe?: string;
   androidApk?: string;
   archiveOnly?: boolean;
@@ -108,13 +113,49 @@ export const projects: Project[] = [
       "SurgeMap demand forecast map with highlighted New York taxi zones",
   },
   {
+    title: "PDFKaruvi",
+    id: "pdfkaruvi",
+    displayOrder: 4,
+    year: 2026,
+    product: {
+      category: "Windows · Android · Productivity",
+      release: github + "/PDFKaruvi/releases/latest",
+    },
+    description:
+      "Eight offline PDF tools in one Flutter app. Merge, split, extract, remove, reorder or rotate pages, and convert between PDFs and images. Files stay on your device.",
+    technologies: ["Flutter", "Dart", "PDFium", "Riverpod"],
+    repositoryLinks: repo("PDFKaruvi"),
+    image: "/images/products/pdfkaruvi.webp",
+    imageAlt: "PDFKaruvi on Windows showing all eight document tools",
+  },
+  {
+    title: "Indiadle",
+    id: "indiadle",
+    displayOrder: 5,
+    year: 2026,
+    product: { category: "Web · Geography Game", frames: true },
+    description:
+      "Guess an Indian state, district or city from colour clues on an interactive map. Try the daily challenges or practise with unlimited rounds.",
+    technologies: ["React", "Vite", "Tailwind CSS", "D3.js", "TopoJSON"],
+    repositoryLinks: repo("Indiadle"),
+    liveUrl: "https://indiadle.vercel.app/",
+    image: "/images/products/indiadle.webp",
+    imageAlt: "Indiadle Statele round with guesses shaded by proximity on the India map",
+  },
+  {
     title: "Pootu",
     id: "pootu",
-    displayOrder: 4,
+    displayOrder: 6,
+    product: {
+      category: "Privacy · Security Utility",
+      release: github + "/Pootu/releases/latest",
+    },
+    image: "/images/products/pootu.webp",
+    imageAlt: "Pootu demo vault on Windows with a masked password",
     year: 2026,
     dateRange: "December 2026",
     description:
-      "Cross-platform vault for managing .env files, API keys, database credentials and passwords. Features encrypted local storage, native Android fingerprint authentication and encrypted backup compatibility between Windows and Android.",
+      "Keep passwords, API keys and .env files in a local encrypted vault. Move encrypted backups between Windows and Android, and unlock with a fingerprint on Android.",
     technologies: [
       "React",
       "JavaScript",
@@ -131,12 +172,15 @@ export const projects: Project[] = [
   {
     title: "VaravuSelavu",
     androidApk:
-      github + "/VaravuSelavu/releases/download/v1.0.0/Varavuselavu-v1.0.0.apk",
+      github + "/VaravuSelavu/releases/download/v1.1.0/Varavuselavu-v1.1.0.apk",
     id: "finance",
-    displayOrder: 5,
+    displayOrder: 7,
+    product: { category: "Android · Personal Finance", frames: true },
+    image: "/images/products/varavuselavu.webp",
+    imageAlt: "VaravuSelavu’s panda companion thinking, waving and celebrating",
     year: 2026,
     description:
-      "Tracks income and expenses locally with SQLite, spending charts, backups and a conversational assistant that calls financial analysis tools.",
+      "Track income and expenses offline, explore spending patterns with interactive charts, and watch a panda companion react as your balance changes.",
     technologies: [
       "React Native",
       "Expo",
@@ -150,7 +194,7 @@ export const projects: Project[] = [
   {
     title: "GridSense",
     id: "grid",
-    displayOrder: 6,
+    displayOrder: 8,
     year: 2026,
     collaborative: true,
     description:
@@ -161,7 +205,7 @@ export const projects: Project[] = [
   {
     title: "LeaveFlow",
     id: "leave",
-    displayOrder: 7,
+    displayOrder: 9,
     year: 2026,
     description:
       "Leave management backend with manager and HR approvals, balance tracking, decision history and emergency document uploads.",
@@ -178,7 +222,7 @@ export const projects: Project[] = [
   {
     title: "ESP32 Distance & Direction Estimation",
     id: "esp",
-    displayOrder: 8,
+    displayOrder: 10,
     year: 2025,
     collaborative: true,
     description:
@@ -198,7 +242,7 @@ export const projects: Project[] = [
   {
     title: "Choose Better",
     id: "choose",
-    displayOrder: 9,
+    displayOrder: 11,
     year: 2025,
     collaborative: true,
     description:
@@ -210,7 +254,7 @@ export const projects: Project[] = [
     title: "All Star Team",
     archiveOnly: true,
     id: "ipl",
-    displayOrder: 10,
+    displayOrder: 12,
     year: 2025,
     description:
       "Migrated an IPL statistics dashboard from vanilla JavaScript to React. An Express and MySQL API supplies match logs, leaderboards, player records and All-Star XI selections.",
