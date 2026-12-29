@@ -1,0 +1,255 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[
+    left=0.55in,
+    right=0.55in,
+    top=0.35in,
+    bottom=0.35in
+]{geometry}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\urlstyle{same}
+\linespread{0.96}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black
+}
+
+% ---------- SECTION HEADINGS ----------
+\titleformat{\section}
+{\large\bfseries\scshape}{}{0pt}{}
+[\vspace{-5pt}\rule{\textwidth}{0.5pt}]
+
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+
+% ---------- BULLETS ----------
+\setlist[itemize]{
+    leftmargin=1.2em,
+    itemsep=0pt,
+    topsep=1pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+% ---------- HELPERS ----------
+\newcommand{\entry}[4]{%
+    \textbf{#1} \hfill #2 \\
+    \textit{#3} \hfill \textit{#4} \par
+}
+
+\newcommand{\project}[5]{%
+    \textbf{#1} \hfill #2 \\
+    \textit{#3} \hfill
+    {\small\href{#4}{#5}} \par
+}
+
+\begin{document}
+
+% ---------- HEADER ----------
+{\centering
+    {\Huge\bfseries S Varunesh}\\[3pt]
+    +91-9786438834 \ $|$ \
+    \href{mailto:varunesh2007.tmlzs@gmail.com}
+    {varunesh2007.tmlzs@gmail.com}\\[2pt]
+    \href{https://github.com/Varunesh07}
+    {github.com/Varunesh07}
+    \ $|$ \
+    \href{https://www.linkedin.com/in/varunesh07}
+    {linkedin.com/in/varunesh07}
+    \ $|$ \
+    \href{https://varunesh07.vercel.app/}
+    {varunesh07.vercel.app}
+    \par
+}
+
+\vspace{1pt}
+
+% ---------- PROFILE ----------
+\section{Profile}
+
+Third-year Software Systems student with experience in
+backend development, algorithmic optimization, and
+data-intensive applications. Proficient in Python, C++,
+and Java, with hands-on experience in building and
+optimizing software systems.
+
+% ---------- EDUCATION ----------
+\section{Education}
+
+\entry
+{Integrated M.Sc. Software Systems}
+{2024 -- Present}
+{PSG College of Technology, Coimbatore}
+{CGPA: 8.85/10}
+
+\vspace{1pt}
+
+\entry
+{Higher Secondary Education (Class XII)}
+{2024}
+{Thangam Mount Litera Zee School, Salem, CBSE}
+{90.00\%}
+
+\vspace{1pt}
+
+\entry
+{Secondary Education (Class X)}
+{2022}
+{Thangam Mount Litera Zee School, Salem, CBSE}
+{93.60\%}
+
+% ---------- TECHNICAL SKILLS ----------
+\section{Technical Skills}
+
+\textbf{Languages:}
+Python, C++, Java, JavaScript, SQL\\
+\textbf{CS Fundamentals:}
+Data Structures, Algorithms, OOP, DBMS,
+Operating Systems, Computer Networks\\
+\textbf{Backend \& Web:}
+FastAPI, Node.js, Express.js, Flask,
+React.js, REST APIs, JWT, OAuth2\\
+\textbf{Databases:}
+MongoDB, PostgreSQL, MySQL, ChromaDB\\
+\textbf{Data \& ML:}
+NumPy, SciPy, Pandas, PyTorch, Scikit-learn,
+LangChain, RAG, Graph Neural Networks\\
+\textbf{Analytics:}
+Statistical Analysis, Feature Engineering,
+Anomaly Detection\\
+\textbf{Tools:}
+Git, GitHub, Docker, Pytest, Postman, Linux
+
+% ---------- PROJECTS ----------
+\section{Projects}
+
+% ---------- FORENSIQ ----------
+\project
+{ForensIQ -- Explainable Financial Anomaly Screening}
+{Dec 2026}
+{Python, Pandas, NumPy, SciPy, Scikit-learn}
+{https://github.com/Varunesh07/ForensIQ}
+{GitHub}
+
+\begin{itemize}
+    \item Engineered a financial data validation pipeline
+    processing \textbf{1.22M financial values} across
+    \textbf{28,060 statement records} from
+    \textbf{1,270 Indian listed companies}, addressing
+    extraction errors and temporal data leakage.
+
+    \item Ranked \textbf{617} historical company-year
+    observations using \textbf{five financial signals}, with
+    data-quality issues routed to a separate, unranked review
+    queue. The full dataset covers \textbf{1,082} observations
+    across \textbf{335 companies}.
+
+    \item Evaluated directional Z-score, modified Z-score,
+    and Isolation Forest screening methods, achieving
+    \textbf{0.704 ROC-AUC} and \textbf{0.229 average
+    precision} with directional Z-score in pilot evaluation;
+    conducted 15 case investigations.
+\end{itemize}
+
+\vspace{1pt}
+
+% ---------- SURGEMAP ----------
+\project
+{SurgeMap -- Demand Forecasting \& Fleet Optimization}
+{Sep 2026 -- Nov 2026}
+{Python, PyTorch, NumPy, SciPy, Pytest}
+{https://github.com/Varunesh07/SurgeMap}
+{GitHub}
+
+\begin{itemize}
+    \item Engineered a two-pass, chunked data processing
+    pipeline for \textbf{2.96M NYC taxi trip records},
+    constructing a directed mobility graph with
+    \textbf{258 nodes and 26K edges} using vectorized
+    NumPy operations.
+
+    \item Implemented fleet optimization using Dijkstra's
+    algorithm, sparse CSR matrices, and linear programming,
+    evaluating \textbf{330 simulation episodes} with
+    fleets of up to \textbf{3,000 vehicles}.
+
+    \item Developed a Graph WaveNet forecasting ensemble
+    with batched inference, prediction caching, and
+    resumable multiprocessing simulations; maintained
+    \textbf{107 automated test definitions}.
+\end{itemize}
+
+\vspace{1pt}
+
+% ---------- MAATHIRAI ----------
+\project
+{MaathirAI -- Prescription Analysis Assistant}
+{Sep 2026 -- Oct 2026}
+{Python, FastAPI, React.js, LangChain, ChromaDB}
+{https://github.com/Varunesh07/MaathirAI}
+{GitHub}
+
+\begin{itemize}
+    \item Optimized drug interaction lookup across
+    \textbf{222K+ records} using hash-based indexing,
+    reducing mean lookup latency from 9.37 ms to
+    0.011 ms (\textbf{845$\times$ speedup}) in a
+    1,000-query local benchmark.
+
+    \item Developed a medicine resolution pipeline indexing
+    \textbf{249K+ normalized product labels} using hash
+    maps, fuzzy matching, and LRU caching.
+
+    \item Built an agentic RAG system integrating OCR,
+    384-dimensional vector embeddings, and date-aware
+    retrieval, with \textbf{18 automated test cases}
+    passing in a recorded test run.
+\end{itemize}
+
+\vspace{1pt}
+
+% ---------- KIDSURE ----------
+\project
+{KidSure -- AI-Assisted Hospital Discovery}
+{Feb 2026 -- Mar 2026}
+{MongoDB, Express.js, React.js, Node.js, JWT, OAuth2}
+{https://github.com/Varunesh07/KidSure}
+{GitHub}
+
+\begin{itemize}
+    \item Developed a MERN hospital discovery platform
+    exposing \textbf{34 REST API operations}, with
+    JWT authentication and role-based authorization
+    across 3 user roles.
+
+    \item Implemented MongoDB geospatial queries using
+    2dsphere indexes, aggregation pipelines, and
+    distance-based ranking over a dataset of
+    \textbf{1,000 hospital entries}.
+
+    \item Engineered refresh token rotation with SHA-256
+    token hashing, token-family invalidation, and
+    coordinated retry handling for concurrent client
+    requests.
+\end{itemize}
+
+\section{Leadership and Activities}
+
+\textbf{Tech Triathlon -- Deputy Coordinator:}
+Coordinated event planning, volunteer management, round design,
+and logistics, ensuring smooth execution of a multi-round
+technical competition.
+
+\end{document}
